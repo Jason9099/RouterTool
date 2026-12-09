@@ -1,0 +1,18 @@
+# .NET build artifacts
+bin/
+obj/
+publish/
+*.user
+*.suo
+*.cache
+.vs/
+TestResults/
+
+# User runtime presets (local machine specific)
+presets.json
+publish/presets.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+*.log
