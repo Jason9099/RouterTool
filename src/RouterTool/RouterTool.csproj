@@ -9,7 +9,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AssemblyName>RouterTool</AssemblyName>
     <RootNamespace>RouterTool</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Product>RouterTool - Windows 静态路由管理工具</Product>
     <Description>Lightweight Windows static route manager for PLC and industrial network engineers.</Description>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>

@@ -358,21 +358,25 @@ public sealed class MainViewModel : INotifyPropertyChanged
         RefreshAll();
     }
 
+    private IReadOnlyList<NetworkAdapterInfo> _allAdapters = [];
+
     public void RefreshAll()
     {
-        var adapters = _adapterService.GetAdapters();
+        var allAdapters = _adapterService.GetAdapters();
+        _allAdapters = allAdapters;
+        var usableAdapters = allAdapters.Where(a => a.IsUsableForRouting).ToList();
         var previousIfIndex = SelectedAdapter?.InterfaceIndex;
 
         Adapters.Clear();
         var autoOption = new NetworkAdapterInfo { IsAutoOption = true, InterfaceIndex = 0 };
         Adapters.Add(autoOption);
-        foreach (var adapter in adapters)
+        foreach (var adapter in usableAdapters)
         {
             Adapters.Add(adapter);
         }
 
         DetectedGateways.Clear();
-        foreach (var gw in adapters
+        foreach (var gw in usableAdapters
                      .Where(a => !string.IsNullOrWhiteSpace(a.Gateway))
                      .Select(a => a.Gateway)
                      .Distinct(StringComparer.OrdinalIgnoreCase))
@@ -389,12 +393,12 @@ public sealed class MainViewModel : INotifyPropertyChanged
             GatewayInput = DetectedGateways[0];
         }
 
-        RefreshRoutesOnly(adapters);
+        RefreshRoutesOnly(allAdapters);
     }
 
     private void RefreshRoutesOnly(IReadOnlyList<NetworkAdapterInfo>? cachedAdapters = null)
     {
-        var adapterList = cachedAdapters ?? Adapters.Where(a => !a.IsAutoOption).ToList();
+        var adapterList = cachedAdapters ?? _allAdapters;
         var adapterMap = adapterList
             .GroupBy(a => a.InterfaceIndex)
             .ToDictionary(g => g.Key, g => g.First());

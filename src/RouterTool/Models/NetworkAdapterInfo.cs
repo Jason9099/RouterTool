@@ -13,6 +13,18 @@ public sealed class NetworkAdapterInfo
     public bool IsUp { get; set; }
     public bool IsAutoOption { get; set; }
 
+    /// <summary>
+    /// 判断是否为 APIPA 自动私有地址（169.254.x.x，常见于未连接或虚拟网卡）。
+    /// </summary>
+    public bool IsApipaAddress =>
+        IpAddress.StartsWith("169.254.", StringComparison.Ordinal);
+
+    /// <summary>
+    /// 判断该网卡是否适合在路由出口下拉框中展示（已连接且拥有有效非 APIPA IPv4 地址）。
+    /// </summary>
+    public bool IsUsableForRouting =>
+        IsAutoOption || (IsUp && !string.IsNullOrWhiteSpace(IpAddress) && !IsApipaAddress);
+
     public string DisplayName
     {
         get
